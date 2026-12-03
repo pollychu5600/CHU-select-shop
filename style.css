@@ -1,0 +1,38 @@
+:root {
+  --bg-yellow: #FFF8D5;     
+  --card-pink: #E6B9BC;    
+  --btn-cocoa: #6B4444;     
+  --text-dark: #441910;
+}
+
+body {
+  background-color: var(--bg-yellow);
+  color: var(--text-dark);
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+.bg-cream-yellow { background-color: var(--bg-yellow); }
+.bg-pink-soft { background-color: #b8d6e7; }
+
+.product-card {
+  background-color: var(--card-pink);
+  border-radius: 24px;
+  border: none;
+}
+
+.product-img {
+  height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.btn-cta {
+  background-color: var(--btn-cocoa);
+  color: #fff;
+  border: none;
+}
+
+.btn-cta:hover {
+  background-color: #523232;
+  color: #fff;
+}
