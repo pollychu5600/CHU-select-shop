@@ -4,42 +4,42 @@ const items = [
     name: "夏日花朵醋酸抓夾",
     price: 260,
     lines: ["醋酸材質，不易斷裂", "獨特配色，溫柔明媚", "*多髮量適用"],
-    img: "item1.png"
+    img: "images/item1.png"
   },
   {
     id: 2,
     name: "蛋糕髮圈四入組",
     price: 220,
     lines: ["精選布料，不易破損", "四種花色，一次滿足", "*多髮量適用"],
-    img: "item2.png"
+    img: "images/item2.png"
   },
   {
     id: 3,
     name: "珍珠絨毛收納包",
     price: 350,
     lines: ["獨特設計，柔軟厚實", "珍珠裝飾，復古可愛", "*尺寸：12CM*15CM"],
-    img: "item3.png"
+    img: "images/item3.png"
   },
   {
     id: 4,
     name: "萬用方巾-藍海",
     price: 390,
     lines: ["精選材質，厚薄剛好", "透氣舒適，日常時尚", "*可做頭巾、平口上衣、桌巾等等"],
-    img: "item4.png"
+    img: "images/item4.png"
   },
   {
     id: 5,
     name: "蝴蝶結一字夾兩入組",
     price: 190,
     lines: ["925銀，耐用不過敏", "簡約設計，多點巧思", "*一組兩入，有左右之分"],
-    img: "item5.png"
+    img: "images/item5.png"
   },
   {
     id: 6,
     name: "飛天豬豬羊毛氈吊飾",
     price: 290,
     lines: ["期間限定羊毛氈吊飾", "售完不補", "*羊毛氈易有小毛線，完美主義者勿購買"],
-    img: "item6.png"
+    img: "images/item6.png"
   }
 ];
 
@@ -57,7 +57,7 @@ const surpriseBags = [
       "內容物價值$500以上",
       "*款式隨機出貨，恕不挑款"
     ],
-    img: "bag3.jpg" // 可換成你的驚喜包專屬圖片
+    img: "images/bag3.jpg" // 可換成你的驚喜包專屬圖片
   },
   {
     id: 102,
@@ -71,11 +71,12 @@ const surpriseBags = [
       "內容物價值$1000以上",
       "*附贈訂製專屬禮物袋，送禮首選"
     ],
-    img: "bag1.jpeg" // 可換成你的驚喜包專屬圖片
+    img: "images/bag1.jpeg" // 可換成你的驚喜包專屬圖片
   }
 ];
 
-let cart = [];
+const FREE_SHIPPING_THRESHOLD = 699; // 免運門檻
+let cart = []; // 結構：{ id, name, price, qty }
 
 function sendGA(name, params = {}) {
   if (typeof gtag === "function") gtag("event", name, params);
@@ -136,6 +137,8 @@ function addCart(id) {
   sendGA("add_to_cart", { item_name: item.name, value: item.price });
 }
 
+
+
 function updateCartUI() {
   document.getElementById("cart-count").textContent = cart.length;
   const total = cart.reduce((sum, i) => sum + i.price, 0);
@@ -154,15 +157,101 @@ function updateCartUI() {
   `).join("");
 }
 
-function removeCart(idx) {
-  cart.splice(idx, 1);
+// 加入購物車（相同商品自動累加數量）
+function addCart(id, btnElement) {
+  const allProducts = [...items, ...surpriseBags];
+  const product = allProducts.find(i => i.id === id);
+  if (!product) return;
+
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+  }
+
   updateCartUI();
+  sendGA("add_to_cart", { item_name: product.name, value: product.price });
+
+  if (btnElement) {
+    const originalText = btnElement.textContent;
+    btnElement.textContent = "✓ 已加入！";
+    btnElement.classList.add("btn-added");
+    setTimeout(() => {
+      btnElement.textContent = originalText;
+      btnElement.classList.remove("btn-added");
+    }, 900);
+  }
+}
+
+// 調整購物車內商品數量（+1 或 -1）
+function changeQty(id, delta) {
+  const index = cart.findIndex(i => i.id === id);
+  if (index === -1) return;
+
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const totalAmount = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+  document.getElementById("cart-count").textContent = totalCount;
+  // 同步更新手機版右下角懸浮按鈕的數量
+  const mobileCountEl = document.getElementById("mobile-cart-count");
+  if (mobileCountEl) mobileCountEl.textContent = totalCount;
+  
+  document.getElementById("cart-total").textContent = totalAmount;
+  // ...底下原本的程式碼維持不變
+
+  document.getElementById("cart-count").textContent = totalCount;
+  document.getElementById("cart-total").textContent = totalAmount;
+
+  if (cart.length === 0) {
+    document.getElementById("cart-items").innerHTML = "<p class='text-center text-muted my-4'>目前還沒有加入商品喔！</p>";
+    return;
+  }
+
+  // 計算免運進度條
+  const remain = FREE_SHIPPING_THRESHOLD - totalAmount;
+  const percent = Math.min(100, Math.round((totalAmount / FREE_SHIPPING_THRESHOLD) * 100));
+  const shippingBanner = remain > 0
+    ? `<div class="p-2 px-3 mb-3 rounded-3 bg-pink-light small">
+         🚚 再買 <strong>NT$ ${remain}</strong> 即可享 <strong>免運費</strong>！
+         <div class="progress mt-1" style="height: 6px;">
+           <div class="progress-bar" style="width: ${percent}%; background-color: var(--btn-cocoa);"></div>
+         </div>
+       </div>`
+    : `<div class="p-2 px-3 mb-3 rounded-3 text-white small fw-bold" style="background-color: #5c7a67;">
+         🎉 太棒了！本筆訂單已享 <strong>免運費優惠</strong>
+       </div>`;
+
+  const itemsHTML = cart.map(item => `
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+      <div>
+        <div class="fw-bold">${item.name}</div>
+        <small class="text-muted">NT$ ${item.price} × ${item.qty} ＝ NT$ ${item.price * item.qty}</small>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 28px; height: 28px; padding: 0;" onclick="changeQty(${item.id}, -1)">-</button>
+        <span class="fw-bold px-1">${item.qty}</span>
+        <button class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 28px; height: 28px; padding: 0;" onclick="changeQty(${item.id}, 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("cart-items").innerHTML = shippingBanner + itemsHTML;
 }
 
 function checkoutDemo() {
   if (cart.length === 0) return alert("購物車是空的喔！");
-  sendGA("checkout_click", { items: cart.length });
-  alert("已送出模擬訂單！");
+  const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  sendGA("checkout_click", { items: totalCount });
+  alert("感謝購買！已送出模擬訂單 ✨");
   cart = [];
   updateCartUI();
 }
