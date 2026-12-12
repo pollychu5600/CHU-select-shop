@@ -4,42 +4,42 @@ const items = [
     name: "夏日花朵醋酸抓夾",
     price: 260,
     lines: ["醋酸材質，不易斷裂", "獨特配色，溫柔明媚", "*多髮量適用"],
-    img: "images/item1.png"
+    img: "item1.png"
   },
   {
     id: 2,
     name: "蛋糕髮圈四入組",
     price: 220,
     lines: ["精選布料，不易破損", "四種花色，一次滿足", "*多髮量適用"],
-    img: "images/item2.png"
+    img: "item2.png"
   },
   {
     id: 3,
     name: "珍珠絨毛收納包",
     price: 350,
     lines: ["獨特設計，柔軟厚實", "珍珠裝飾，復古可愛", "*尺寸：12CM*15CM"],
-    img: "images/item3.png"
+    img: "item3.png"
   },
   {
     id: 4,
     name: "萬用方巾-藍海",
     price: 390,
     lines: ["精選材質，厚薄剛好", "透氣舒適，日常時尚", "*可做頭巾、平口上衣、桌巾等等"],
-    img: "images/item4.png"
+    img: "item4.png"
   },
   {
     id: 5,
     name: "蝴蝶結一字夾兩入組",
     price: 190,
     lines: ["925銀，耐用不過敏", "簡約設計，多點巧思", "*一組兩入，有左右之分"],
-    img: "images/item5.png"
+    img: "item5.png"
   },
   {
     id: 6,
     name: "飛天豬豬羊毛氈吊飾",
     price: 290,
     lines: ["期間限定羊毛氈吊飾", "售完不補", "*羊毛氈易有小毛線，完美主義者勿購買"],
-    img: "images/item6.png"
+    img: "item6.png"
   }
 ];
 
@@ -57,7 +57,7 @@ const surpriseBags = [
       "內容物價值$500以上",
       "*款式隨機出貨，恕不挑款"
     ],
-    img: "images/bag3.jpg" // 可換成你的驚喜包專屬圖片
+    img: "bag3.jpg" // 可換成你的驚喜包專屬圖片
   },
   {
     id: 102,
@@ -71,7 +71,7 @@ const surpriseBags = [
       "內容物價值$1000以上",
       "*附贈訂製專屬禮物袋，送禮首選"
     ],
-    img: "images/bag1.jpeg" // 可換成你的驚喜包專屬圖片
+    img: "bag1.jpeg" // 可換成你的驚喜包專屬圖片
   }
 ];
 
