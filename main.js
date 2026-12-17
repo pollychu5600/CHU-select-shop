@@ -126,36 +126,7 @@ document.getElementById("surprise-list").innerHTML = surpriseBags.map(bag => `
   </div>
 `).join("");
 
-// 修改：讓 addCart 同時支援「一般商品」與「驚喜包」
-function addCart(id) {
-  const allProducts = [...items, ...surpriseBags];
-  const item = allProducts.find(i => i.id === id);
-  if (!item) return;
 
-  cart.push(item);
-  updateCartUI();
-  sendGA("add_to_cart", { item_name: item.name, value: item.price });
-}
-
-
-
-function updateCartUI() {
-  document.getElementById("cart-count").textContent = cart.length;
-  const total = cart.reduce((sum, i) => sum + i.price, 0);
-  document.getElementById("cart-total").textContent = total;
-
-  if (cart.length === 0) {
-    document.getElementById("cart-items").innerHTML = "目前還沒有加入商品喔！";
-    return;
-  }
-
-  document.getElementById("cart-items").innerHTML = cart.map((item, idx) => `
-    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-      <span>${item.name}（NT$ ${item.price}）</span>
-      <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="removeCart(${idx})">移除</button>
-    </div>
-  `).join("");
-}
 
 // 加入購物車（相同商品自動累加數量）
 function addCart(id, btnElement) {
@@ -206,10 +177,7 @@ function updateCartUI() {
   if (mobileCountEl) mobileCountEl.textContent = totalCount;
   
   document.getElementById("cart-total").textContent = totalAmount;
-  // ...底下原本的程式碼維持不變
-
-  document.getElementById("cart-count").textContent = totalCount;
-  document.getElementById("cart-total").textContent = totalAmount;
+ 
 
   if (cart.length === 0) {
     document.getElementById("cart-items").innerHTML = "<p class='text-center text-muted my-4'>目前還沒有加入商品喔！</p>";
