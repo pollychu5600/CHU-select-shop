@@ -103,7 +103,7 @@ h1, .navbar-brand {
       rgba(248, 241, 237, 0.82),
       rgba(248, 241, 237, 0.82)
     ),
-    url('../images/people2.jpg');
+    url('people2.jpg');
 
   background-size: cover;
   background-position: center;
