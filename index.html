@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSVWJCF8"></script>
 <script>
@@ -29,7 +29,7 @@
       <div class="d-flex align-items-center gap-2 gap-md-4">
         <a class="nav-link" href="#new-items">新商品</a>
         <a class="nav-link" href="#surprise-bag">驚喜包</a>
-        <a class="nav-link" href="#concept">選物理念</a>
+        <a class="nav-link" href="#about-chu">選物理念</a>
         <button class="btn btn-cta rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#cartModal">
           購物車 (<span id="cart-count">0</span>)
         </button>
@@ -55,7 +55,7 @@
           <a href="#new-items" class="btn btn-cta btn-lg rounded-pill px-4">新品上架！來去逛逛 ↓</a>
         </div>
         <div class="col-lg-6">
-          <img src="cat.jpg" alt="CHU 選物氛圍圖" class="img-fluid rounded-4 w-100" style="max-height: 380px; object-fit: cover;" />
+          <img src="images/people.jpg" alt="CHU 選物氛圍圖" class="img-fluid rounded-4 w-100" style="max-height: 380px; object-fit: cover;" />
         </div>
       </div>
     </div>
@@ -85,24 +85,94 @@
   </section>
   
 
-
-  <!-- 區塊二：選物理念 -->
-  <section id="concept" class="py-5 bg-pink-soft">
-    <div class="container">
-      <h2 class="fw-bold mb-3">選物理念</h2>
-      <p class="mb-2">專挑日常小配件與小物件，讓穿搭眼前一亮，給生活一個親吻。</p>
-      <p class="mb-0">精選優質材質、日常實用性，挑選出溫柔耐看、送禮自用都剛好的小物。</p>
     </div>
   </section>
 
-  <!-- 品牌頁尾 Footer -->
-  <footer class="site-footer py-4 text-center">
-    <div class="container">
-      <p class="font-serif fw-bold fs-4 mb-1">CHU. 選物</p>
-      <p class="small opacity-75 mb-2">Your outfit, our little CHU ｜ Instagram: @chu.select_tw</p>
-      <p class="small opacity-50 mb-0">© 2026 CHU. Select Store. All Rights Reserved.</p>
+  
+
+<section class="about-philosophy" id="about-chu">
+
+  <div class="about-container">
+
+    <!-- 左側品牌故事 -->
+    <div class="about-intro">
+      <span class="about-label">ABOUT CHU</span>
+
+      <h2 class="about-heading">
+        A Little Touch,<br>
+        A Little Love.
+      </h2>
+
+      <div class="about-line"></div>
+
+      <p class="about-text">
+        我們相信，美好往往藏在細節裡。
+        一件小小的配件，就能為日常帶來不同的可能。
+        <br><br>
+        透過精心挑選的配件，
+        為每個你、每個日子增添一點美好，
+        讓每一次搭配，都成為送給自己的溫柔親吻。
+      </p>
+
+      <span class="about-signature">Choose with love, CHU for you.</span>
     </div>
-  </footer>
+
+    <!-- 右側品牌理念 -->
+    <div class="about-values">
+
+      <div class="about-value">
+        <span class="value-number">01</span>
+        <div>
+          <h3>Thoughtful Selection</h3>
+          <p>用心挑選每一件單品，讓配件不只是裝飾，更是風格的延伸。</p>
+        </div>
+      </div>
+
+      <div class="about-value">
+        <span class="value-number">02</span>
+        <div>
+          <h3>Everyday Beauty</h3>
+          <p>從日常細節發現美，讓簡單的穿搭也能展現獨特魅力。</p>
+        </div>
+      </div>
+
+      <div class="about-value">
+        <span class="value-number">03</span>
+        <div>
+          <h3>A Kiss for You</h3>
+          <p>像一個溫柔的吻，為你的穿搭畫龍點睛，也為自己增添一點自信。</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+   
+</section>
+
+
+ 
+<!-- 品牌頁尾 Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <h3>CHU.</h3>
+    <p>SELECT STORE</p>
+
+
+    <a href="https://www.instagram.com/chu.select_tw/" target="_blank">
+      INSTAGRAM
+    </a>
+
+    <p class="footer-copyright">
+      © 2026 CHU. Select Store. All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
 
   <!-- 區塊三：購物車彈窗 -->
   <div class="modal fade" id="cartModal" tabindex="-1">
@@ -122,7 +192,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="main.js"></script>
+  <script src="js/main.js"></script>
 
   <!-- 手機版專屬：右下角懸浮購物車按鈕 -->
   <button class="btn btn-cta rounded-pill px-3 py-2 floating-cart-btn d-md-none" data-bs-toggle="modal" data-bs-target="#cartModal">

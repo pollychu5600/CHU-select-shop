@@ -21,6 +21,8 @@ body {
   color: #4a423e; /* 用深咖啡灰取代死黑，更溫柔 */
 }
 
+
+
 /* 英文大標題用文青襯線體 */
 h1, .navbar-brand {
   font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
@@ -85,6 +87,178 @@ h1, .navbar-brand {
   background-color: #523232;
   color: #fff;
 }
+
+#about-chu {
+  scroll-margin-top: 90px;
+}
+
+
+/* =========================
+   About CHU｜品牌理念完整樣式
+========================= */
+
+.about-philosophy {
+  background:
+    linear-gradient(
+      rgba(248, 241, 237, 0.82),
+      rgba(248, 241, 237, 0.82)
+    ),
+    url('../images/people2.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+/* 左側品牌故事 */
+
+.about-label {
+  font-family: 'Bodoni Moda', serif;
+  color: #B98282;
+  font-size: 14px;
+  letter-spacing: 5px;
+}
+
+.about-heading {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 1px;
+  color: #704650;
+  margin: 22px 0;
+}
+
+.about-line {
+  width: 45px;
+  height: 1px;
+  background: #B98282;
+  margin: 25px 0;
+}
+
+.about-text {
+  font-family: 'Noto Sans TC', sans-serif;
+  color: #806D67;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2.3;
+  letter-spacing: 1px;
+}
+
+.about-signature {
+  display: block;
+  margin-top: 28px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #B98282;
+  letter-spacing: 1px;
+}
+
+/* 右側理念 */
+
+.about-values {
+  border-top: 1px solid #E5D4CE;
+}
+
+.about-value {
+  display: flex;
+  gap: 25px;
+  padding: 28px 5px;
+  border-bottom: 1px solid #E5D4CE;
+  background: transparent;
+  border-radius: 0;
+  transition: 0.3s ease;
+}
+
+.value-number {
+  font-family: 'Bodoni Moda', serif;
+  color: #B98282;
+  font-size: 23px;
+  min-width: 35px;
+}
+
+.about-value h3 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #704650;
+  margin: 0 0 10px;
+}
+
+.about-value p {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: #806D67;
+  line-height: 2;
+  margin: 0;
+}
+
+.about-value:hover {
+  background: transparent;
+  transform: translateX(6px);
+  box-shadow: none;
+}
+
+
+
+/* Footer */
+.site-footer {
+  background: #FFF8D5;
+  color: #441910;
+  padding: 40px 20px 20px;
+}
+
+.site-footer h3 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin-bottom: 0;
+}
+
+.site-footer p {
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.site-footer .container > p:nth-of-type(1) {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+
+.site-footer a {
+  color: #441910;
+  text-decoration: none;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.site-footer a:hover {
+  color: #E5BDB7;
+}
+
+.footer-copyright {
+  font-size: 10px;
+  opacity: 0.55;
+  margin-top: 28px;
+}
+
+
 
 /* =========================================
    手機版螢幕專屬響應式優化 (寬度 <= 576px)
